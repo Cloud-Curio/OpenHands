@@ -182,6 +182,10 @@ class LLM(RetryMixin, DebugMixin):
                 f'Rewrote openhands/{model_name} to {self.config.model} with base URL {self.config.base_url}'
             )
 
+        # Handle OpenRouter provider
+        if self.config.model.startswith('openrouter/'):
+            logger.debug(f'Using OpenRouter model: {self.config.model}')
+
         if (
             self.config.model.lower() in REASONING_EFFORT_SUPPORTED_MODELS
             or self.config.model.split('/')[-1] in REASONING_EFFORT_SUPPORTED_MODELS
@@ -426,7 +430,7 @@ class LLM(RetryMixin, DebugMixin):
             return
         self._tried_model_info = True
         try:
-            if self.config.model.startswith('openrouter'):
+            if self.config.model.startswith('openrouter/'):
                 self.model_info = litellm.get_model_info(self.config.model)
         except Exception as e:
             logger.debug(f'Error getting model info: {e}')

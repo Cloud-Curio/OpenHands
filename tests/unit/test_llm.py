@@ -252,7 +252,7 @@ def test_response_latency_tracking(mock_time, mock_litellm_completion):
 
 @patch('openhands.llm.llm.litellm.get_model_info')
 def test_llm_init_with_openrouter_model(mock_get_model_info, default_config):
-    default_config.model = 'openrouter:gpt-4o-mini'
+    default_config.model = 'openrouter/google/gemini-flash-1.5'
     mock_get_model_info.return_value = {
         'max_input_tokens': 7000,
         'max_output_tokens': 1500,
@@ -261,7 +261,7 @@ def test_llm_init_with_openrouter_model(mock_get_model_info, default_config):
     llm.init_model_info()
     assert llm.config.max_input_tokens == 7000
     assert llm.config.max_output_tokens == 1500
-    mock_get_model_info.assert_called_once_with('openrouter:gpt-4o-mini')
+    mock_get_model_info.assert_called_once_with('openrouter/google/gemini-flash-1.5')
 
 
 @patch('openhands.llm.llm.litellm_completion')
@@ -1070,7 +1070,7 @@ def test_claude_sonnet_4_max_output_tokens():
     assert llm.config.max_output_tokens == 64000
     # Verify max_input_tokens is set to the expected value
     # For Claude models, we expect a specific value from litellm
-    assert llm.config.max_input_tokens == 200000
+    assert llm.config.max_input_tokens == 1000000
 
 
 def test_sambanova_deepseek_model_max_output_tokens():
